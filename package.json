@@ -1,0 +1,23 @@
+{
+  "name": "mastra-cf-agent",
+  "version": "1.0.0",
+  "description": "Mastra + DeepSeek agent on Cloudflare Workers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "deploy": "npm run build && wrangler deploy --minify",
+    "deploy:dry": "npm run build && wrangler deploy --dry-run --minify",
+    "secret:set": "wrangler secret put DEEPSEEK_API_KEY --name mastra-cf-agent"
+  },
+  "dependencies": {
+    "@ai-sdk/deepseek": "^2.0.24",
+    "@mastra/core": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.4.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.71.0"
+  }
+}
